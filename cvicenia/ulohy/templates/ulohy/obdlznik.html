@@ -1,12 +1,19 @@
+{% extends "ulohy/base.html" %}
+{% block titulok %}Obdĺžnik{% endblock titulok %}
+{% block obsah %}
 <form method="post">
     {% csrf_token %}
     <label for="a">Strana a: </label>
     <input type="text" name="a" id="a">
     <label for="b">Strana b: </label>
     <input type="text" name="b" id="b">
-    <button>Vypocitat</button>
+    <button>Vypočítať</button>
 </form>
 {% if obvod and obsah%}
-    <p>Obvod je: {{obvod}}</p>
-    <p>Obsah je: {{obsah}}</p>
+    <div class="alert alert-success mt-3" role="alert">
+        <p>Obvod je: {{obvod}}</p>
+        <p>Obsah je: {{obsah}}</p>
+        
+    </div>
 {% endif %}
+{% endblock obsah %}

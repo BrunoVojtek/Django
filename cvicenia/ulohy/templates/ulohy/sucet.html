@@ -1,10 +1,16 @@
-<h1>Sucet dvoch cisel</h1>
+{% extends "ulohy/base.html" %}
+{% block titulok %}Súčet{% endblock titulok %}
+{% block obsah %}
+<h1>Súčet dvoch čísel</h1>
 <form method="post">
     {% csrf_token %}
-    <input type="number" name="a" required> +
-    <input type="number" name="b" required>
-    <button>Spocitat</button>
+    <input type="text" name="a" required> +
+    <input type="text" name="b" required>
+    <button>Spočítať</button>
 </form>
 {% if vysledok %}
-    <p>Vysledok: {{vysledok}}</p>
+<div class="alert alert-success mt-3" role="alert">
+  Výsledok: {{vysledok}}
+</div>
 {% endif %}
+{% endblock obsah %}

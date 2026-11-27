@@ -27,8 +27,9 @@ def pozdrav(request):
 def sucet(request):
     vysledok = None
     if request.method == "POST":
-        a = int(request.POST["a"])
-        b = int(request.POST["b"])
+        a = float(request.POST["a"].replace(",","."))
+        b = float(request.POST["b"].replace(",","."))
+        
         vysledok = a + b
     return render(request,'ulohy/sucet.html',{"vysledok":vysledok})
 def kalkulacka(request):
@@ -66,3 +67,7 @@ def vek(request):
     if request.method == "POST":
         vek = aktualny_rok - int(request.POST["rok"])
     return render(request,'ulohy/vek.html', {"vek":vek}) 
+
+def index(request):
+    return render(request,'ulohy/index.html')
+

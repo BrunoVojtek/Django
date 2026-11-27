@@ -1,3 +1,6 @@
+{% extends "ulohy/base.html" %}
+{% block titulok %}Vek{% endblock titulok %}
+{% block obsah %}
 <form method="post">
     {% csrf_token %}
     <label for="rok">Rok narodenia</label>
@@ -5,5 +8,9 @@
     <button>Vypocitaj</button>
 </form>
 {% if vek %}
-    <p>Tvoj vek je {{vek}}</p>
+<div class="alert alert-success" role="alert">
+    Tvoj vek je {{vek}}
+</div>
+
 {% endif %}
+{% endblock obsah %}
