@@ -1,3 +1,7 @@
+{% extends "ulohy/base.html" %}
+{% block titulok %}DU3 – Prevod teploty{% endblock titulok %}
+{% block obsah %}
+<h1>Prevod teploty</h1>
 <form method="post">
     {% csrf_token %}
     <label for="teplota">Zadaj teplotu ktorú chceš previesť: </label>
@@ -9,12 +13,16 @@
         <option value="FC">°F->°C</option>
     </select>
     <br>
-    <button>Previesť</button>    
+    <button class="btn btn-primary">Previesť</button>
 </form>
 
 {% if operacia == 'CF' %}
- <p>Prevedená teplota je: {{vysledok}}°F</p>
+<div class="alert alert-success mt-3" role="alert">
+    Prevedená teplota je: {{vysledok}}°F
+</div>
 {% elif operacia == 'FC' %}
- <p>Prevedená teplota je: {{vysledok}}°C</p>
+<div class="alert alert-success mt-3" role="alert">
+    Prevedená teplota je: {{vysledok}}°C
+</div>
 {% endif %}
-<p></p>
+{% endblock obsah %}

@@ -23,3 +23,6 @@ def du3_teplota(request):
             vysledok = (teplota-32)*5/9
         vysledok = round(vysledok, 1)
     return render(request,'domace/du3_teplota.html',{'vysledok':vysledok,'operacia':operacia})
+
+def du_index(request):
+    return render(request,'domace/du_index.html')

@@ -1,12 +1,15 @@
+{% extends "ulohy/base.html" %}
+{% block titulok %}DU2 – Vizitka{% endblock titulok %}
+{% block obsah %}
 <h1>Meno: {{kontext.meno}}</h1>
-<h2>Trida: {{kontext.trieda}}</h2>
+<h2>Trieda: {{kontext.trieda}}</h2>
 <h2>Vek: {{kontext.vek}}</h2>
 <h2>Moje obľúbené predmety:</h2>
 <ol>
     {% for predmet in kontext.predmety %}
     <li>{{predmet}}</li>
     {% empty %}
-    <li>Ziadne</li>
+    <li>Žiadne</li>
     {% endfor %}
 </ol>
 {% if kontext.vek < 18 %}
@@ -14,3 +17,4 @@
 {% else %}
 <p>Som plnoletý</p>
 {% endif %}
+{% endblock obsah %}
