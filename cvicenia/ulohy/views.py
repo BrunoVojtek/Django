@@ -34,22 +34,46 @@ def sucet(request):
     return render(request,'ulohy/sucet.html',{"vysledok":vysledok})
 def kalkulacka(request):
     vysledok = None
+    znamienko = "+"
+    
     if request.method == "POST":
-        a = float(request.POST["a"])
-        b = float(request.POST["b"])
-        znamienko = request.POST["znamienko"]
-        if znamienko =="+":
-            vysledok = a+b
-        elif znamienko =="-":
-            vysledok = a-b
-        elif znamienko =="*":
-            vysledok = a*b
-        elif znamienko =="/":
-            if b!=0:
-                vysledok = a/b
+        znamienko = request.POST.get("znamienko", "+")
+            
+        try:
+            a = float(request.POST["a"])
+            b = float(request.POST["b"])
+            
+            if znamienko == "+":
+                vysledok = a + b
+            elif znamienko == "-":
+                vysledok = a - b
+            elif znamienko == "*":
+                vysledok = a * b
+            elif znamienko == "/":
+                if b != 0:
+                    vysledok = a / b
+                else:
+                    vysledok = "Nulou sa delit neda"
+            elif znamienko == "%":
+                if b != 0:
+                    vysledok = a % b
+                else:
+                    vysledok = "Nulou sa delit neda"
+            elif znamienko == "//":
+                if b != 0:
+                    vysledok = a // b
+                else:
+                    vysledok = "Nulou sa delit neda"
             else:
-                vysledok = "Nulou sa delit neda"
-    return render(request,'ulohy/kalkulacka.html',{"vysledok":vysledok})
+                vysledok = "Niečo sa pokazilo. Skús znova"
+
+            if isinstance(vysledok, (int, float)) and znamienko != "//":
+                vysledok = round(vysledok, 2)
+                
+        except (ValueError, TypeError):
+            vysledok = "Zadaj platné čísla"
+
+    return render(request, 'ulohy/kalkulacka.html', {"vysledok": vysledok, "znamienko": znamienko})
 def obdlznik(request):
     obvod = None
     obsah = None
@@ -70,4 +94,30 @@ def vek(request):
 
 def index(request):
     return render(request,'ulohy/index.html')
+
+def bmi(request):
+    bmi = None
+    status = None
+    if request.method == "POST":
+        a = float(request.POST["a"])
+        b = float(request.POST["b"])
+        bmi = a/b**2
+        if isinstance(bmi, (int, float)):
+            bmi = round(bmi,2)
+
+        if bmi>18.5:
+            status = "podvaha"
+        elif bmi>=18.5 and bmi<=24.9:
+            status = "normalna hmostnost"
+        elif bmi>=25 and bmi<=29.9:
+            status = "nadvaha"
+        elif bmi>=30 and bmi<=34.9:
+            status = "obezita 1. stupna"
+        elif bmi>=35 and bmi<=39.9:
+            status = "obezita 2. stupna"
+        elif bmi>=40:
+            status = "obezita 3. stupna"
+    return render(request,'ulohy/bmi.html', {"status":status, "bmi":bmi})
+
+
 

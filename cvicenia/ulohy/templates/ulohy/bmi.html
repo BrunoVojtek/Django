@@ -1,0 +1,27 @@
+{% extends "ulohy/base.html" %}
+{% load static %}
+{% block titulok %}BMI{% endblock titulok %}
+{% block extra_css %} <link rel="stylesheet" href="{% static "ulohy/bmi.css" %}"> {% endblock extra_css %}
+{% block obsah %}
+<div class="container">
+    <h2>Meranie BMI</h2>
+    <div class="all">
+        <form method="post">
+            <label for="Hmotnost">Hmotnost</label>
+            <input id="Hmotnost" type="number" name="a" step="any" required>
+            <label for="Vyska">Vyska</label>
+            <input id="Vyska" type="number" name="b" step="any" required>
+            <button type="submit">Zistit</button>
+        </form>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+
+{% endblock obsah %}

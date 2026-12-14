@@ -1,22 +1,44 @@
 {% extends "ulohy/base.html" %}
+{% load static %}
+{% block extra_css %}<link href="{% static 'ulohy/kalkulacka.css' %}" rel="stylesheet">{% endblock %}
 {% block obsah %}
 <form method="post">
     {% csrf_token %}
-    <input type="number" name="a">
-    <select name="znamienko">
-        <option value="+">+</option>
-        <option value="-">-</option>
-        <option value="*">*</option>
-        <option value="/">/</option>
-    </select>
-    <input type="number" name="b">
-    <button>Vypocitat</button>
-    {% if vysledok %}
-    <div class="alert alert-success mt-3" role="alert">
-        Vysledok: {{vysledok}}
-    </div>
-
-    {% endif %}
+    <input type="number" name="a" step="any" required>
     
+
+    <span id="text-znamienko" class="znamienko">{{ znamienko|default:"+" }}</span>
+    <input type="hidden" id="input-znamienko" name="znamienko" value="{{ znamienko|default:"+" }}">
+
+    <input type="number" name="b" step="any" required>
+    <button type="submit">Vypocitat</button>
+
+
+    <table class="mt-3">
+        <tr>
+         
+            <td class="table-item"><button type="button" class="table-btn" onclick="zmenZnamienko('+')">+</button></td>
+            <td class="table-item"><button type="button" class="table-btn" onclick="zmenZnamienko('-')">-</button></td>
+            <td class="table-item"><button type="button" class="table-btn" onclick="zmenZnamienko('*')">*</button></td>
+        </tr>  
+        <tr>  
+            <td class="table-item"><button type="button" class="table-btn" onclick="zmenZnamienko('/')">/</button></td>
+            <td class="table-item"><button type="button" class="table-btn" onclick="zmenZnamienko('%')">%</button></td>
+            <td class="table-item"><button type="button" class="table-btn" onclick="zmenZnamienko('//')">//</button></td>
+        </tr>
+    </table>
+        {% if vysledok is not None %}
+    <div class="alert alert-success mt-3" role="alert">
+        Vysledok: {{ vysledok }}
+    </div>
+    {% endif %}
 </form>
+
+
+<script>
+function zmenZnamienko(znak) {
+    document.getElementById('text-znamienko').innerText = znak;
+    document.getElementById('input-znamienko').value = znak;
+}
+</script>
 {% endblock obsah %}
